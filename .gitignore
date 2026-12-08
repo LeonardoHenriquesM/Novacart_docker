@@ -1,0 +1,8 @@
+.env
+secrets/*
+!secrets/db_password.example.txt
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
