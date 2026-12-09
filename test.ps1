@@ -4,15 +4,15 @@ $Port = if ($env:HTTP_PORT) { $env:HTTP_PORT } else { "80" }
 $BaseUrl = "http://localhost:$Port"
 
 try {
-    Write-Host "=== 1. Démarrage de la pile NovaCart ==="
+    Write-Host "===Démarrage NovaCart==="
     docker compose up -d --build
 
-    Write-Host "=== 2. Attente de la disponibilité de /health ==="
+    Write-Host "===Attente dispo /health==="
     $Ready = $false
     for ($i = 1; $i -le 30; $i++) {
         try {
             $Health = Invoke-RestMethod -Uri "$BaseUrl/health" -Method Get -TimeoutSec 3
-            Write-Host "[OK] /health répond 200 OK : $($Health | ConvertTo-Json -Compress)"
+            Write-Host "[ok] /health 200 ok : $($Health | ConvertTo-Json -Compress)"
             $Ready = $true
             break
         } catch {
@@ -21,22 +21,22 @@ try {
     }
     if (-not $Ready) {
         docker compose logs
-        throw "[ERREUR] /health n'a pas répondu à temps."
+        throw "[erreur] /health pas de réponse."
     }
 
-    Write-Host "=== 3. Test d'écriture et lecture (PostgreSQL + Redis) ==="
+    Write-Host "===Test PostgreSQL/Redis==="
     $Resp1 = Invoke-RestMethod -Uri "$BaseUrl/items" -Method Post
-    Write-Host "Réponse appel 1 : $($Resp1 | ConvertTo-Json -Compress)"
+    Write-Host "Réponse 1 : $($Resp1 | ConvertTo-Json -Compress)"
     $Resp2 = Invoke-RestMethod -Uri "$BaseUrl/items" -Method Post
-    Write-Host "Réponse appel 2 : $($Resp2 | ConvertTo-Json -Compress)"
+    Write-Host "Réponse 2 : $($Resp2 | ConvertTo-Json -Compress)"
 
     $CountBefore = [int]$Resp2.db_items_count
     if ($CountBefore -lt 2) {
-        throw "[ERREUR] Écriture en base non confirmée."
+        throw "[erreur] write base pas confirmée."
     }
-    Write-Host "[OK] $CountBefore enregistrements confirmés dans PostgreSQL."
+    Write-Host "[ok] $CountBefore ont été enregistrés dans PostgreSQL."
 
-    Write-Host "=== 4. Test de persistance (destruction puis recréation des conteneurs) ==="
+    Write-Host "===Persistance : détruire et recreer les conteneurs==="
     docker compose down
     docker compose up -d
 
@@ -50,16 +50,16 @@ try {
     }
 
     $Resp3 = Invoke-RestMethod -Uri "$BaseUrl/items" -Method Post
-    Write-Host "Réponse après redémarrage : $($Resp3 | ConvertTo-Json -Compress)"
+    Write-Host "redémarrage réponse : $($Resp3 | ConvertTo-Json -Compress)"
     $CountAfter = [int]$Resp3.db_items_count
 
     if ($CountAfter -le $CountBefore) {
-        throw "[ERREUR] Les données n'ont pas survécu au redémarrage !"
+        throw "[erreur] Données tuées !"
     }
 
-    Write-Host "[SUCCÈS] Persistance validée : $CountBefore avant redémarrage -> $CountAfter après redémarrage."
+    Write-Host "[succes] Persistance ok : $CountBefore avant redémarrage -> $CountAfter apres redémarrage."
 }
 finally {
-    Write-Host "[INFO] Nettoyage final de la pile..."
+    Write-Host "[info] Clean final"
     docker compose down -v | Out-Null
 }

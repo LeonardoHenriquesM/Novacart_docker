@@ -1,63 +1,65 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="http://localhost:${HTTP_PORT:-80}"
+PORT="${HTTP_PORT:-80}"
+BASE_URL="http://localhost:$PORT"
 
 cleanup() {
-  echo "[INFO] Nettoyage final de la pile..."
+  echo "[info] Clean final"
   docker compose down -v >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 
-echo "=== 1. Démarrage de la pile NovaCart ==="
+echo "===Démarrage NovaCart==="
 docker compose up -d --build
 
-echo "=== 2. Attente de la disponibilité de /health ==="
+echo "===Attente dispo /health==="
+READY=false
 for i in $(seq 1 30); do
-  if curl -fsS "${BASE_URL}/health" >/dev/null 2>&1; then
-    echo "[OK] /health répond 200 OK :"
-    curl -fsS "${BASE_URL}/health" && echo ""
+  if HEALTH=$(curl -fsS --max-time 3 "$BASE_URL/health" 2>/dev/null); then
+    echo "[ok] /health 200 ok : $HEALTH"
+    READY=true
     break
-  fi
-  if [ "$i" -eq 30 ]; then
-    echo "[ERREUR] /health n'a pas répondu à temps."
-    docker compose logs
-    exit 1
   fi
   sleep 2
 done
-
-echo "=== 3. Test d'écriture et lecture (PostgreSQL + Redis) ==="
-RESP1=$(curl -fsS -X POST "${BASE_URL}/items")
-echo "Réponse appel 1 : ${RESP1}"
-RESP2=$(curl -fsS -X POST "${BASE_URL}/items")
-echo "Réponse appel 2 : ${RESP2}"
-
-COUNT_BEFORE=$(echo "${RESP2}" | grep -o '"db_items_count":[0-9]*' | cut -d':' -f2)
-if [ "${COUNT_BEFORE}" -lt 2 ]; then
-  echo "[ERREUR] Écriture en base non confirmée."
+if [ "$READY" != "true" ]; then
+  docker compose logs
+  echo "[erreur] /health pas de réponse."
   exit 1
 fi
-echo "[OK] ${COUNT_BEFORE} enregistrements confirmés dans PostgreSQL."
 
-echo "=== 4. Test de persistance (destruction puis recréation des conteneurs) ==="
+echo "===Test PostgreSQL/Redis==="
+RESP1=$(curl -fsS -X POST "$BASE_URL/items")
+echo "Réponse 1 : $RESP1"
+RESP2=$(curl -fsS -X POST "$BASE_URL/items")
+echo "Réponse 2 : $RESP2"
+
+COUNT_BEFORE=$(echo "$RESP2" | grep -o '"db_items_count":[0-9]*' | cut -d':' -f2)
+if [ "$COUNT_BEFORE" -lt 2 ]; then
+  echo "[erreur] write base pas confirmée."
+  exit 1
+fi
+echo "[ok] $COUNT_BEFORE ont été enregistrés dans PostgreSQL."
+
+echo "===Persistance : détruire et recréer les conteneurs==="
 docker compose down
 docker compose up -d
 
 for i in $(seq 1 30); do
-  if curl -fsS "${BASE_URL}/health" >/dev/null 2>&1; then
+  if curl -fsS --max-time 3 "$BASE_URL/health" >/dev/null 2>&1; then
     break
   fi
   sleep 2
 done
 
-RESP3=$(curl -fsS "${BASE_URL}/items")
-echo "Réponse après redémarrage : ${RESP3}"
-COUNT_AFTER=$(echo "${RESP3}" | grep -o '"db_items_count":[0-9]*' | cut -d':' -f2)
+RESP3=$(curl -fsS -X POST "$BASE_URL/items")
+echo "redémarrage réponse : $RESP3"
+COUNT_AFTER=$(echo "$RESP3" | grep -o '"db_items_count":[0-9]*' | cut -d':' -f2)
 
-if [ "${COUNT_AFTER}" -le "${COUNT_BEFORE}" ]; then
-  echo "[ERREUR] Les données n'ont pas survécu au redémarrage !"
+if [ "$COUNT_AFTER" -le "$COUNT_BEFORE" ]; then
+  echo "[erreur] Données tuées !"
   exit 1
 fi
 
-echo "[SUCCÈS] Persistance validée : ${COUNT_BEFORE} avant redémarrage -> ${COUNT_AFTER} après redémarrage."
+echo "[succes] Persistance ok : $COUNT_BEFORE avant redémarrage -> $COUNT_AFTER après redémarrage."
