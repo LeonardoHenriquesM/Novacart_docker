@@ -1,0 +1,20 @@
+services:
+  app:
+    volumes:
+      - ./app/src:/app
+    environment:
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-devpassword}
+      FLASK_DEBUG: "1"
+    ports:
+      - "5000:5000"
+    command: ["python", "app.py"]
+
+  db:
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpassword}
+    ports:
+      - "5432:5432"
+
+  cache:
+    ports:
+      - "6379:6379"

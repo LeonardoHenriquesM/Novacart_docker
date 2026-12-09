@@ -1,0 +1,580 @@
+=== 1. DǸmarrage de la pile NovaCart ===
+ Image postgres:15.10-alpine Pulling 
+ Image redis:7.4.1-alpine Pulling 
+ be83d0fd33a3 Pulling fs layer 0B
+ 37d63ae71d35 Pulling fs layer 0B
+ b3d150cb1b6c Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ 369ad5b9119b Pulling fs layer 0B
+ dd8d46bd4047 Pulling fs layer 0B
+ da9db072f522 Pulling fs layer 0B
+ 5057e26f1a86 Pulling fs layer 0B
+ 016292b1aaa6 Pulling fs layer 0B
+ 6705a3220790 Pulling fs layer 0B
+ 30b5be0a541f Pulling fs layer 0B
+ 8448227d34d4 Pulling fs layer 0B
+ 5fb4b442ea13 Pulling fs layer 0B
+ 1f3e46996e29 Pulling fs layer 0B
+ 8f33b3a5fd10 Pulling fs layer 0B
+ 718e9e313bab Pulling fs layer 0B
+ b874c0bca40d Pulling fs layer 0B
+ 0859ff246e7c Pulling fs layer 0B
+ 7106d5444c56 Pulling fs layer 0B
+ 4f4fb700ef54 Download complete 0B
+ be83d0fd33a3 Download complete 0B
+ 37d63ae71d35 Download complete 0B
+ b3d150cb1b6c Downloading 1.049MB
+ b3d150cb1b6c Downloading 1.049MB
+ 369ad5b9119b Download complete 0B
+ b3d150cb1b6c Downloading 2.097MB
+ b3d150cb1b6c Downloading 3.146MB
+ dd8d46bd4047 Download complete 0B
+ b3d150cb1b6c Downloading 4.194MB
+ b3d150cb1b6c Downloading 4.194MB
+ da9db072f522 Downloading 1.049MB
+ da9db072f522 Downloading 1.049MB
+ 5057e26f1a86 Download complete 0B
+ b3d150cb1b6c Downloading 5.243MB
+ 6705a3220790 Download complete 0B
+ da9db072f522 Downloading 1.049MB
+ b3d150cb1b6c Downloading 6.291MB
+ da9db072f522 Downloading 1.049MB
+ b3d150cb1b6c Downloading 7.34MB
+ 016292b1aaa6 Download complete 0B
+ b3d150cb1b6c Downloading 8.389MB
+ da9db072f522 Downloading 1.049MB
+ b3d150cb1b6c Downloading 9.437MB
+ da9db072f522 Downloading 2.097MB
+ 30b5be0a541f Download complete 0B
+ b3d150cb1b6c Downloading 10.49MB
+ da9db072f522 Downloading 2.097MB
+ b3d150cb1b6c Downloading 10.49MB
+ da9db072f522 Downloading 2.097MB
+ da9db072f522 Downloading 2.097MB
+ b3d150cb1b6c Downloading 11.53MB
+ b3d150cb1b6c Downloading 12.58MB
+ da9db072f522 Downloading 3.146MB
+ da9db072f522 Downloading 3.146MB
+ b3d150cb1b6c Downloading 12.58MB
+ 1f3e46996e29 Downloading 1.049MB
+ b3d150cb1b6c Downloading 13.63MB
+ da9db072f522 Download complete 0B
+ da9db072f522 Extracting 1B
+ 1f3e46996e29 Downloading 1.049MB
+ b3d150cb1b6c Download complete 0B
+ da9db072f522 Extracting 1B
+ 7106d5444c56 Download complete 0B
+ 1f3e46996e29 Downloading 2.097MB
+ da9db072f522 Extracting 1B
+ 8448227d34d4 Download complete 0B
+ 1f3e46996e29 Downloading 3.146MB
+ da9db072f522 Extracting 1B
+ 1f3e46996e29 Download complete 0B
+ 1f3e46996e29 Extracting 1B
+ da9db072f522 Extracting 1B
+ b874c0bca40d Download complete 0B
+ 718e9e313bab Download complete 0B
+ 1f3e46996e29 Extracting 1B
+ da9db072f522 Extracting 1B
+ 1f3e46996e29 Extracting 1B
+ da9db072f522 Extracting 1B
+ 8f33b3a5fd10 Download complete 0B
+ 5fb4b442ea13 Download complete 0B
+ 1f3e46996e29 Extracting 1B
+ da9db072f522 Extracting 1B
+ 0859ff246e7c Downloading 2.097MB
+ 1f3e46996e29 Extracting 1B
+ da9db072f522 Extracting 1B
+ 0859ff246e7c Downloading 2.097MB
+ 1f3e46996e29 Pull complete 0B
+ b874c0bca40d Extracting 1B
+ dd8d46bd4047 Pull complete 0B
+ da9db072f522 Pull complete 0B
+ 0859ff246e7c Downloading 3.146MB
+ 6705a3220790 Pull complete 0B
+ 7106d5444c56 Pull complete 0B
+ b874c0bca40d Pull complete 0B
+ 718e9e313bab Pull complete 0B
+ 5057e26f1a86 Pull complete 0B
+ 0859ff246e7c Downloading 4.194MB
+ aa0eb7eb5784 Download complete 0B
+ be83d0fd33a3 Pull complete 0B
+ b3d150cb1b6c Extracting 1B
+ 0859ff246e7c Downloading 5.243MB
+ a753f545fc5f Download complete 0B
+ b3d150cb1b6c Extracting 1B
+ 4f4fb700ef54 Pull complete 0B
+ 37d63ae71d35 Pull complete 0B
+ 369ad5b9119b Pull complete 0B
+ b3d150cb1b6c Pull complete 0B
+ Image redis:7.4.1-alpine Pulled 
+ 0859ff246e7c Downloading 6.291MB
+ 0859ff246e7c Downloading 7.34MB
+ 0859ff246e7c Downloading 8.389MB
+ 71fde6172cbb Download complete 0B
+ 0859ff246e7c Downloading 8.389MB
+ 0859ff246e7c Downloading 9.437MB
+ 88291813d8f2 Download complete 0B
+ 0859ff246e7c Downloading 10.49MB
+ 0859ff246e7c Downloading 11.53MB
+ 0859ff246e7c Downloading 12.58MB
+ 0859ff246e7c Downloading 13.63MB
+ 0859ff246e7c Downloading 13.63MB
+ 0859ff246e7c Downloading 13.63MB
+ 0859ff246e7c Downloading 14.68MB
+ 0859ff246e7c Downloading 16.78MB
+ 0859ff246e7c Downloading 17.83MB
+ 0859ff246e7c Downloading 18.87MB
+ 0859ff246e7c Downloading 19.92MB
+ 0859ff246e7c Downloading 22.02MB
+ 0859ff246e7c Downloading 22.02MB
+ 0859ff246e7c Downloading 23.07MB
+ 0859ff246e7c Downloading 24.12MB
+ 0859ff246e7c Downloading 25.17MB
+ 0859ff246e7c Downloading 26.21MB
+ 0859ff246e7c Downloading 28.31MB
+ 0859ff246e7c Downloading 28.31MB
+ 0859ff246e7c Downloading 29.36MB
+ 0859ff246e7c Downloading 30.41MB
+ 0859ff246e7c Downloading 32.51MB
+ 0859ff246e7c Downloading 33.55MB
+ 0859ff246e7c Downloading 34.6MB
+ 0859ff246e7c Downloading 34.6MB
+ 0859ff246e7c Downloading 34.6MB
+ 0859ff246e7c Downloading 35.65MB
+ 0859ff246e7c Downloading 36.7MB
+ 0859ff246e7c Downloading 37.75MB
+ 0859ff246e7c Downloading 38.8MB
+ 0859ff246e7c Downloading 39.85MB
+ 0859ff246e7c Downloading 40.89MB
+ 0859ff246e7c Downloading 41.94MB
+ 0859ff246e7c Downloading 42.99MB
+ 0859ff246e7c Downloading 42.99MB
+ 0859ff246e7c Downloading 45.09MB
+ 0859ff246e7c Downloading 46.14MB
+ 0859ff246e7c Downloading 47.19MB
+ 0859ff246e7c Downloading 48.23MB
+ 0859ff246e7c Downloading 49.28MB
+ 0859ff246e7c Downloading 50.33MB
+ 0859ff246e7c Downloading 51.38MB
+ 0859ff246e7c Downloading 52.43MB
+ 0859ff246e7c Downloading 53.48MB
+ 0859ff246e7c Downloading 54.53MB
+ 0859ff246e7c Downloading 55.57MB
+ 0859ff246e7c Downloading 56.62MB
+ 0859ff246e7c Downloading 57.67MB
+ 0859ff246e7c Downloading 58.72MB
+ 0859ff246e7c Downloading 59.77MB
+ 0859ff246e7c Downloading 60.82MB
+ 0859ff246e7c Downloading 61.87MB
+ 0859ff246e7c Downloading 62.91MB
+ 0859ff246e7c Downloading 65.01MB
+ 0859ff246e7c Downloading 65.01MB
+ 0859ff246e7c Downloading 67.11MB
+ 0859ff246e7c Downloading 68.16MB
+ 0859ff246e7c Downloading 69.21MB
+ 0859ff246e7c Downloading 70.25MB
+ 0859ff246e7c Downloading 71.3MB
+ 0859ff246e7c Downloading 72.35MB
+ 0859ff246e7c Downloading 73.4MB
+ 0859ff246e7c Downloading 74.45MB
+ 0859ff246e7c Downloading 75.5MB
+ 0859ff246e7c Downloading 76.55MB
+ 0859ff246e7c Downloading 78.64MB
+ 0859ff246e7c Downloading 78.64MB
+ 0859ff246e7c Downloading 79.69MB
+ 0859ff246e7c Downloading 81.79MB
+ 0859ff246e7c Downloading 82.84MB
+ 0859ff246e7c Downloading 82.84MB
+ 0859ff246e7c Downloading 83.89MB
+ 0859ff246e7c Downloading 84.93MB
+ 0859ff246e7c Downloading 87.03MB
+ 0859ff246e7c Downloading 87.03MB
+ 0859ff246e7c Downloading 88.08MB
+ 0859ff246e7c Downloading 89.13MB
+ 0859ff246e7c Downloading 90.18MB
+ 0859ff246e7c Downloading 91.23MB
+ 0859ff246e7c Downloading 92.27MB
+ 0859ff246e7c Downloading 94.37MB
+ 0859ff246e7c Downloading 95.42MB
+ 0859ff246e7c Downloading 95.42MB
+ 0859ff246e7c Downloading 96.47MB
+ 0859ff246e7c Downloading 97.52MB
+ 0859ff246e7c Downloading 98.57MB
+ 0859ff246e7c Downloading 99.61MB
+ 0859ff246e7c Downloading 99.61MB
+ 0859ff246e7c Downloading 101.7MB
+ 0859ff246e7c Downloading 101.7MB
+ 0859ff246e7c Downloading 101.7MB
+ 0859ff246e7c Downloading 102.8MB
+ 0859ff246e7c Downloading 103.9MB
+ 0859ff246e7c Download complete 0B
+ 0859ff246e7c Extracting 1B
+ 0859ff246e7c Extracting 1B
+ 0859ff246e7c Extracting 1B
+ 0859ff246e7c Extracting 1B
+ 0859ff246e7c Extracting 1B
+ 0859ff246e7c Extracting 1B
+ 0859ff246e7c Extracting 1B
+ 0859ff246e7c Extracting 1B
+ 0859ff246e7c Extracting 1B
+ 0859ff246e7c Extracting 1B
+ 0859ff246e7c Extracting 1B
+ 0859ff246e7c Extracting 2B
+ 0859ff246e7c Extracting 2B
+ 30b5be0a541f Extracting 1B
+ 8f33b3a5fd10 Pull complete 0B
+ 0859ff246e7c Pull complete 0B
+ 016292b1aaa6 Pull complete 0B
+ 30b5be0a541f Pull complete 0B
+ 8448227d34d4 Pull complete 0B
+ 5fb4b442ea13 Pull complete 0B
+ Image postgres:15.10-alpine Pulled 
+ Image novacart_docker-proxy Building 
+ Image novacart_docker-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.01kB 0.0s done
+#1 DONE 0.0s
+
+#2 [proxy internal] load build definition from Dockerfile
+#2 transferring dockerfile: 453B 0.0s done
+#2 DONE 0.0s
+
+#3 [app internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.08kB done
+#3 DONE 0.0s
+
+#4 [app internal] load metadata for docker.io/library/python:3.12.8-slim-bookworm
+#4 ...
+
+#5 [proxy internal] load metadata for docker.io/library/nginx:1.27.3-alpine
+#5 DONE 1.4s
+
+#4 [app internal] load metadata for docker.io/library/python:3.12.8-slim-bookworm
+#4 DONE 1.4s
+
+#6 [proxy internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [app internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [app internal] load build context
+#8 transferring context: 1.97kB done
+#8 DONE 0.1s
+
+#9 [app builder 1/5] FROM docker.io/library/python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+#9 resolve docker.io/library/python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0 0.0s done
+#9 DONE 0.2s
+
+#10 [proxy internal] load build context
+#10 transferring context: 994B done
+#10 DONE 0.1s
+
+#11 [proxy 1/3] FROM docker.io/library/nginx:1.27.3-alpine@sha256:814a8e88df978ade80e584cc5b333144b9372a8e3c98872d07137dbf3b44d0e4
+#11 resolve docker.io/library/nginx:1.27.3-alpine@sha256:814a8e88df978ade80e584cc5b333144b9372a8e3c98872d07137dbf3b44d0e4 0.0s done
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 0B / 15.10MB 0.2s
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 1.05MB / 15.10MB 0.5s
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 2.10MB / 15.10MB 0.8s
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 3.15MB / 15.10MB 0.9s
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 4.19MB / 15.10MB 1.2s
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 5.24MB / 15.10MB 1.4s
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 6.29MB / 15.10MB 1.5s
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 7.34MB / 15.10MB 1.7s
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 8.39MB / 15.10MB 1.8s
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 9.44MB / 15.10MB 2.1s
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 10.49MB / 15.10MB 2.3s
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 11.53MB / 15.10MB 2.4s
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 12.58MB / 15.10MB 2.6s
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 13.63MB / 15.10MB 2.9s
+#11 sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 15.10MB / 15.10MB 3.0s done
+#11 sha256:1f4aa363b71aa73f854818db3c0b64093049973d63d526f7739fc715278ff243 1.40kB / 1.40kB 0.1s done
+#11 sha256:e0350d1fd4dd6324588387625d61066d21828c7e9ce9cc67f2b5f5e531dfc678 0B / 1.21kB 0.2s
+#11 sha256:e0350d1fd4dd6324588387625d61066d21828c7e9ce9cc67f2b5f5e531dfc678 1.21kB / 1.21kB 0.2s done
+#11 sha256:37d775ecfbb935921bc194da16ebb1f5c80e1152b184861bf9ac703d220bbd8e 0B / 405B 0.2s
+#11 sha256:37d775ecfbb935921bc194da16ebb1f5c80e1152b184861bf9ac703d220bbd8e 405B / 405B 0.2s done
+#11 sha256:dbcfe8732ee679051780db1b6d2ea76f946c4518047ead6b87efc4d65662bb8d 956B / 956B 0.2s done
+#11 sha256:5d777e0071f6faf34b4215b907c08927d0f9ab503df5d5eada0868e48c03e99a 628B / 628B 0.2s done
+#11 sha256:58290db888fa6af2884ef0423f4968e17479e82804d125b4e9e7de5ee13d5a35 0B / 1.78MB 0.2s
+#11 sha256:66a3d608f3fa52124f8463e9467f170c784abd549e8216aa45c6960b00b4b79b 0B / 3.63MB 0.2s
+#11 sha256:58290db888fa6af2884ef0423f4968e17479e82804d125b4e9e7de5ee13d5a35 1.78MB / 1.78MB 0.6s done
+#11 sha256:66a3d608f3fa52124f8463e9467f170c784abd549e8216aa45c6960b00b4b79b 1.05MB / 3.63MB 0.8s
+#11 sha256:66a3d608f3fa52124f8463e9467f170c784abd549e8216aa45c6960b00b4b79b 2.10MB / 3.63MB 1.2s
+#11 sha256:66a3d608f3fa52124f8463e9467f170c784abd549e8216aa45c6960b00b4b79b 3.63MB / 3.63MB 1.5s done
+#11 extracting sha256:66a3d608f3fa52124f8463e9467f170c784abd549e8216aa45c6960b00b4b79b 0.1s done
+#11 DONE 5.7s
+
+#9 [app builder 1/5] FROM docker.io/library/python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+#9 sha256:260bd0d7f5c096e7d750ac73b0a8cdd5cd6de93b69a62e0df930681effe9a539 249B / 249B 0.1s done
+#9 sha256:4e22988d3ed333790f3231e5e3c87c57623c492221db601eebc5f5c2e41b37b0 13.65MB / 13.65MB 3.7s done
+#9 sha256:098e41244522393883cbb93f62147db2c32f26de2185e5db78284907a6b85a9e 3.51MB / 3.51MB 4.0s done
+#9 sha256:c29f5b76f736a8b555fd191c48d6581bb918bcd605a7cbcc76205dd6acff3260 17.83MB / 28.21MB 5.4s
+#9 sha256:c29f5b76f736a8b555fd191c48d6581bb918bcd605a7cbcc76205dd6acff3260 22.02MB / 28.21MB 5.9s
+#9 ...
+
+#11 [proxy 1/3] FROM docker.io/library/nginx:1.27.3-alpine@sha256:814a8e88df978ade80e584cc5b333144b9372a8e3c98872d07137dbf3b44d0e4
+#11 extracting sha256:58290db888fa6af2884ef0423f4968e17479e82804d125b4e9e7de5ee13d5a35 0.2s done
+#11 extracting sha256:5d777e0071f6faf34b4215b907c08927d0f9ab503df5d5eada0868e48c03e99a 0.0s done
+#11 extracting sha256:dbcfe8732ee679051780db1b6d2ea76f946c4518047ead6b87efc4d65662bb8d 0.0s done
+#11 extracting sha256:37d775ecfbb935921bc194da16ebb1f5c80e1152b184861bf9ac703d220bbd8e 0.0s done
+#11 extracting sha256:e0350d1fd4dd6324588387625d61066d21828c7e9ce9cc67f2b5f5e531dfc678 0.0s done
+#11 extracting sha256:1f4aa363b71aa73f854818db3c0b64093049973d63d526f7739fc715278ff243 0.0s done
+#11 extracting sha256:e74fff0a393a1c45595f12f609ce27e37a33082e4286cc498044712b5b48a128 0.4s done
+#11 DONE 6.3s
+
+#9 [app builder 1/5] FROM docker.io/library/python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+#9 sha256:c29f5b76f736a8b555fd191c48d6581bb918bcd605a7cbcc76205dd6acff3260 25.17MB / 28.21MB 6.2s
+#9 ...
+
+#12 [proxy 2/3] COPY nginx.conf /etc/nginx/nginx.conf
+#12 DONE 0.2s
+
+#9 [app builder 1/5] FROM docker.io/library/python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+#9 sha256:c29f5b76f736a8b555fd191c48d6581bb918bcd605a7cbcc76205dd6acff3260 28.21MB / 28.21MB 6.4s done
+#9 ...
+
+#13 [proxy 3/3] RUN chown -R nginx:nginx /var/cache/nginx /var/log/nginx /etc/nginx/conf.d &&     touch /tmp/nginx.pid &&     chown nginx:nginx /tmp/nginx.pid
+#13 DONE 0.2s
+
+#9 [app builder 1/5] FROM docker.io/library/python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+#9 extracting sha256:c29f5b76f736a8b555fd191c48d6581bb918bcd605a7cbcc76205dd6acff3260
+#9 extracting sha256:c29f5b76f736a8b555fd191c48d6581bb918bcd605a7cbcc76205dd6acff3260 0.8s done
+#9 DONE 7.4s
+
+#14 [proxy] exporting to image
+#14 exporting layers 0.1s done
+#14 exporting manifest sha256:3f9137a49ee4c2f69bdf620fcf997f6e8d0e36cb553a6d8cd296312d8e31cc68 0.0s done
+#14 exporting config sha256:bcf0f8688b9f3e5a790775892217b0a1d71e361ba74cab670689be6346c45629 0.0s done
+#14 exporting attestation manifest sha256:1a303158cf35d94cf9802e7d1b1f873d74a91d60ea1aebd6c034ccc2f14227c6 0.0s done
+#14 exporting manifest list sha256:54af7097e15814013aa3f1548380ab9a791220d4067516856bc405f9f65ef480 0.0s done
+#14 naming to docker.io/library/novacart_docker-proxy:latest done
+#14 unpacking to docker.io/library/novacart_docker-proxy:latest
+#14 unpacking to docker.io/library/novacart_docker-proxy:latest 0.6s done
+#14 DONE 0.8s
+
+#9 [app builder 1/5] FROM docker.io/library/python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+#9 extracting sha256:098e41244522393883cbb93f62147db2c32f26de2185e5db78284907a6b85a9e
+#9 ...
+
+#15 [proxy] resolving provenance for metadata file
+#15 DONE 0.0s
+
+#9 [app builder 1/5] FROM docker.io/library/python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+#9 extracting sha256:098e41244522393883cbb93f62147db2c32f26de2185e5db78284907a6b85a9e 0.2s done
+#9 extracting sha256:4e22988d3ed333790f3231e5e3c87c57623c492221db601eebc5f5c2e41b37b0
+#9 extracting sha256:4e22988d3ed333790f3231e5e3c87c57623c492221db601eebc5f5c2e41b37b0 0.4s done
+#9 DONE 8.0s
+
+#9 [app builder 1/5] FROM docker.io/library/python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+#9 extracting sha256:260bd0d7f5c096e7d750ac73b0a8cdd5cd6de93b69a62e0df930681effe9a539 0.0s done
+#9 DONE 8.0s
+
+#16 [app builder 2/5] WORKDIR /build
+#16 ...
+
+#17 [app runtime 2/5] WORKDIR /app
+#17 DONE 0.2s
+
+#16 [app builder 2/5] WORKDIR /build
+#16 DONE 0.2s
+
+#18 [app runtime 3/5] RUN groupadd --gid 1000 appgroup &&     useradd --uid 1000 --gid appgroup --shell /bin/false --create-home appuser
+#18 DONE 0.3s
+
+#19 [app builder 3/5] RUN python -m venv /opt/venv
+#19 DONE 2.3s
+
+#20 [app builder 4/5] COPY src/requirements.txt .
+#20 DONE 0.0s
+
+#21 [app builder 5/5] RUN pip install --no-cache-dir --upgrade pip &&     pip install --no-cache-dir -r requirements.txt
+#21 0.835 Requirement already satisfied: pip in /opt/venv/lib/python3.12/site-packages (24.3.1)
+#21 0.998 Collecting pip
+#21 1.170   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+#21 1.202 Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+#21 1.509    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 7.6 MB/s eta 0:00:00
+#21 1.522 Installing collected packages: pip
+#21 1.522   Attempting uninstall: pip
+#21 1.524     Found existing installation: pip 24.3.1
+#21 1.552     Uninstalling pip-24.3.1:
+#21 1.776       Successfully uninstalled pip-24.3.1
+#21 2.521 Successfully installed pip-26.3
+#21 3.493 Collecting flask==3.1.0 (from -r requirements.txt (line 1))
+#21 3.606   Downloading flask-3.1.0-py3-none-any.whl.metadata (2.7 kB)
+#21 3.754 Collecting psycopg2-binary==2.9.10 (from -r requirements.txt (line 2))
+#21 3.786   Downloading psycopg2_binary-2.9.10-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#21 3.837 Collecting redis==5.2.1 (from -r requirements.txt (line 3))
+#21 3.867   Downloading redis-5.2.1-py3-none-any.whl.metadata (9.1 kB)
+#21 3.913 Collecting gunicorn==23.0.0 (from -r requirements.txt (line 4))
+#21 3.942   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+#21 3.985 Collecting Werkzeug>=3.1 (from flask==3.1.0->-r requirements.txt (line 1))
+#21 4.014   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#21 4.051 Collecting Jinja2>=3.1.2 (from flask==3.1.0->-r requirements.txt (line 1))
+#21 4.080   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#21 4.113 Collecting itsdangerous>=2.2 (from flask==3.1.0->-r requirements.txt (line 1))
+#21 4.143   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#21 4.181 Collecting click>=8.1.3 (from flask==3.1.0->-r requirements.txt (line 1))
+#21 4.219   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#21 4.270 Collecting blinker>=1.9 (from flask==3.1.0->-r requirements.txt (line 1))
+#21 4.336   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#21 4.412 Collecting packaging (from gunicorn==23.0.0->-r requirements.txt (line 4))
+#21 4.477   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#21 4.649 Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->flask==3.1.0->-r requirements.txt (line 1))
+#21 4.683   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#21 4.721 Downloading flask-3.1.0-py3-none-any.whl (102 kB)
+#21 4.830 Downloading psycopg2_binary-2.9.10-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+#21 5.928    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 3.1 MB/s  0:00:01
+#21 5.995 Downloading redis-5.2.1-py3-none-any.whl (261 kB)
+#21 6.146 Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+#21 6.218 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#21 6.248 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#21 6.294 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#21 6.323 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#21 6.367 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#21 6.397 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#21 6.453 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#21 6.525 Installing collected packages: redis, psycopg2-binary, packaging, MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, gunicorn, flask
+#21 7.107 
+#21 7.109 Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 flask-3.1.0 gunicorn-23.0.0 itsdangerous-2.2.0 packaging-26.4 psycopg2-binary-2.9.10 redis-5.2.1
+#21 DONE 7.2s
+
+#22 [app runtime 4/5] COPY --from=builder /opt/venv /opt/venv
+#22 DONE 0.3s
+
+#23 [app runtime 5/5] COPY --chown=appuser:appgroup src/ /app/
+#23 DONE 0.1s
+
+#24 [app] exporting to image
+#24 exporting layers
+#24 exporting layers 0.9s done
+#24 exporting manifest sha256:e9a185610a2eba67fe0aa8f8e5e0f041fdc4e9edace93e731695ba98951bfa51 0.0s done
+#24 exporting config sha256:edbf33436eb60837e9a594443ff1dc9015d6ea58124502b221089de8d03f6e73 0.0s done
+#24 exporting attestation manifest sha256:4ee88e41add34e8aef20f9360b07042f76117b48bad4483f33e39cc29443d70d 0.0s done
+#24 exporting manifest list sha256:09383f6e2fc122da1f56769280b89f9d5005d69e6eeb3be2fd085218e5b6036f 0.0s done
+#24 naming to docker.io/library/novacart_docker-app:latest done
+#24 unpacking to docker.io/library/novacart_docker-app:latest
+#24 unpacking to docker.io/library/novacart_docker-app:latest 1.9s done
+#24 DONE 2.9s
+
+#25 [app] resolving provenance for metadata file
+#25 DONE 0.0s
+ Image novacart_docker-app Built 
+ Image novacart_docker-proxy Built 
+ Network novacart_docker_private_net Creating 
+ Network novacart_docker_public_net Creating 
+ Volume novacart_docker_db_data Creating 
+ Volume novacart_docker_db_data Creating 
+ Network novacart_docker_private_net Creating 
+ Network novacart_docker_public_net Creating 
+ Volume novacart_docker_db_data Created 
+ Volume novacart_docker_db_data Created 
+ Network novacart_docker_private_net Created 
+ Network novacart_docker_private_net Created 
+ Container novacart_docker-cache-1 Creating 
+ Container novacart_docker-db-1 Creating 
+ Network novacart_docker_public_net Created 
+ Network novacart_docker_public_net Created 
+ Container novacart_docker-db-1 Created 
+ Container novacart_docker-cache-1 Created 
+ Container novacart_docker-app-1 Creating 
+ Container novacart_docker-app-1 Created 
+ Container novacart_docker-proxy-1 Creating 
+ Container novacart_docker-proxy-1 Created 
+ Container novacart_docker-cache-1 Starting 
+ Container novacart_docker-db-1 Starting 
+ Container novacart_docker-cache-1 Started 
+ Container novacart_docker-db-1 Started 
+ Container novacart_docker-db-1 Waiting 
+ Container novacart_docker-cache-1 Waiting 
+ Container novacart_docker-db-1 Healthy 
+ Container novacart_docker-cache-1 Healthy 
+ Container novacart_docker-app-1 Starting 
+ Container novacart_docker-app-1 Started 
+ Container novacart_docker-app-1 Waiting 
+ Container novacart_docker-app-1 Healthy 
+ Container novacart_docker-proxy-1 Starting 
+ Container novacart_docker-proxy-1 Started 
+=== 2. Attente de la disponibilitǸ de /health ===
+[OK] /health rǸpond 200 OK : {"status":"healthy"}
+=== 3. Test d'Ǹcriture et lecture (PostgreSQL + Redis) ===
+RǸponse appel 1 : {"db_items_count":1,"redis_cache_hits":1}
+RǸponse appel 2 : {"db_items_count":2,"redis_cache_hits":2}
+[OK] 2 enregistrements confirmǸs dans PostgreSQL.
+=== 4. Test de persistance (destruction puis recrǸation des conteneurs) ===
+ Container novacart_docker-proxy-1 Stopping 
+ Container novacart_docker-proxy-1 Stopped 
+ Container novacart_docker-proxy-1 Removing 
+ Container novacart_docker-proxy-1 Removed 
+ Container novacart_docker-app-1 Stopping 
+ Container novacart_docker-app-1 Stopped 
+ Container novacart_docker-app-1 Removing 
+ Container novacart_docker-app-1 Removed 
+ Container novacart_docker-cache-1 Stopping 
+ Container novacart_docker-db-1 Stopping 
+ Container novacart_docker-db-1 Stopped 
+ Container novacart_docker-db-1 Removing 
+ Container novacart_docker-db-1 Removed 
+ Container novacart_docker-cache-1 Stopped 
+ Container novacart_docker-cache-1 Removing 
+ Container novacart_docker-cache-1 Removed 
+ Network novacart_docker_private_net Removing 
+ Network novacart_docker_public_net Removing 
+ Network novacart_docker_private_net Removed 
+ Network novacart_docker_public_net Removed 
+ Network novacart_docker_private_net Creating 
+ Network novacart_docker_public_net Creating 
+ Network novacart_docker_private_net Creating 
+ Network novacart_docker_public_net Creating 
+ Network novacart_docker_private_net Created 
+ Network novacart_docker_private_net Created 
+ Container novacart_docker-cache-1 Creating 
+ Container novacart_docker-db-1 Creating 
+ Network novacart_docker_public_net Created 
+ Network novacart_docker_public_net Created 
+ Container novacart_docker-cache-1 Created 
+ Container novacart_docker-db-1 Created 
+ Container novacart_docker-app-1 Creating 
+ Container novacart_docker-app-1 Created 
+ Container novacart_docker-proxy-1 Creating 
+ Container novacart_docker-proxy-1 Created 
+ Container novacart_docker-db-1 Starting 
+ Container novacart_docker-cache-1 Starting 
+ Container novacart_docker-db-1 Started 
+ Container novacart_docker-cache-1 Started 
+ Container novacart_docker-cache-1 Waiting 
+ Container novacart_docker-db-1 Waiting 
+ Container novacart_docker-cache-1 Healthy 
+ Container novacart_docker-db-1 Healthy 
+ Container novacart_docker-app-1 Starting 
+ Container novacart_docker-app-1 Started 
+ Container novacart_docker-app-1 Waiting 
+ Container novacart_docker-app-1 Healthy 
+ Container novacart_docker-proxy-1 Starting 
+ Container novacart_docker-proxy-1 Started 
+RǸponse apr��s redǸmarrage : {"db_items_count":3,"redis_cache_hits":1}
+[SUCC�^S] Persistance validǸe : 2 avant redǸmarrage -> 3 apr��s redǸmarrage.
+[INFO] Nettoyage final de la pile...
+ Container novacart_docker-proxy-1 Stopping 
+ Container novacart_docker-proxy-1 Stopped 
+ Container novacart_docker-proxy-1 Removing 
+ Container novacart_docker-proxy-1 Removed 
+ Container novacart_docker-app-1 Stopping 
+ Container novacart_docker-app-1 Stopped 
+ Container novacart_docker-app-1 Removing 
+ Container novacart_docker-app-1 Removed 
+ Container novacart_docker-db-1 Stopping 
+ Container novacart_docker-cache-1 Stopping 
+ Container novacart_docker-db-1 Stopped 
+ Container novacart_docker-db-1 Removing 
+ Container novacart_docker-db-1 Removed 
+ Container novacart_docker-cache-1 Stopped 
+ Container novacart_docker-cache-1 Removing 
+ Container novacart_docker-cache-1 Removed 
+ Volume novacart_docker_db_data Removing 
+ Network novacart_docker_public_net Removing 
+ Network novacart_docker_private_net Removing 
+ Volume novacart_docker_db_data Removed 
+ Network novacart_docker_public_net Removed 
+ Network novacart_docker_private_net Removed 
