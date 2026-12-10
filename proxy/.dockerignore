@@ -1,0 +1,7 @@
+# Contexte de build : ./proxy
+.git
+.gitignore
+.env
+Dockerfile
+README.md
+*.log

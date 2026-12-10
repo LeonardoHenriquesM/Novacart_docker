@@ -1,0 +1,10 @@
+# Contexte de build : ./app
+**/__pycache__/
+**/*.py[cod]
+.venv/
+venv/
+.env
+.git
+Dockerfile
+README.md
+tests/
